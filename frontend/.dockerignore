@@ -1,0 +1,21 @@
+# 前端镜像构建上下文排除项（构建上下文是 frontend/ 目录）
+
+# ---- 依赖与产物（镜像内重新安装/构建）----
+node_modules/
+dist/
+dist-ssr/
+.vite/
+
+# ---- 本地环境与日志 ----
+.env
+.env.local
+.env.*.local
+*.log
+
+# ---- 开发工具缓存 ----
+.eslintcache
+*.tsbuildinfo
+
+# ---- 版本控制 ----
+.git/
+.gitignore

@@ -1,0 +1,69 @@
+# =============================================================================
+# 运行依赖
+# 说明：阶段 4 起向量库与向量化依赖已引入（见下方「向量检索」段落）。
+# 安装：python -m pip install -r requirements.txt
+#
+# 本机安装注意（详见 docs/阶段3）：
+# - tokenizers 必须固定 0.20.3：新版本只提供 abi3 wheel，本机无 Rust 工具链无法编译；
+# - torch 使用 PyPI 的 CPU wheel 包名，但在 CUDA 可用时会自动使用 GPU 推理。
+# =============================================================================
+
+# ---- Web 框架 ----
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# ---- 配置与校验 ----
+pydantic==2.10.4
+pydantic-settings==2.7.0
+email-validator==2.2.0
+
+# ---- 数据库 ----
+SQLAlchemy==2.0.36
+alembic==1.14.0
+PyMySQL==1.1.1
+cryptography==44.0.0          # PyMySQL 使用 caching_sha2_password 时需要
+
+# ---- 缓存 / 限流 ----
+redis==5.2.1
+
+# ---- 安全 ----
+passlib[bcrypt]==1.7.4
+bcrypt==4.2.1
+PyJWT==2.10.1
+
+# ---- 日志与工具 ----
+orjson==3.10.13
+python-dotenv==1.0.1
+tenacity==9.0.0               # 重试策略（模型调用、外部依赖）
+
+# ---- 向量检索与向量化（阶段 3 起）----
+pymilvus==2.5.4               # Milvus 客户端（含 BM25 Function 支持）
+setuptools<81                 # pymilvus 2.5.4 仍依赖 pkg_resources
+torch==2.6.0                  # BGE-M3 推理；CUDA 可用时自动使用 GPU
+transformers==4.46.3
+tokenizers==0.20.3            # 固定版本：新版仅有 abi3 wheel，需 Rust 工具链
+numpy>=2.0                    # torch 与向量运算
+# 说明：不引入 FlagEmbedding —— 其依赖链需要 Rust 工具链编译 tokenizers，
+# 本项目改用 transformers 直接加载 BGE-M3（CLS 池化 + L2 归一化），效果等价且依赖更少。
+
+# ---- 文档解析（阶段 3 起）----
+pypdf==5.1.0                  # PDF 正文与页码
+python-docx==1.1.2            # DOCX 段落、标题样式与表格
+beautifulsoup4==4.12.3        # HTML 文本提取
+lxml==5.3.0                   # BeautifulSoup 解析器
+
+# ---- 多智能体编排（阶段 5 起）----
+# LangGraph 0.2.x 对应 langchain-core 0.3.x，与本项目 Python 3.13 + Pydantic v2 兼容。
+langgraph==0.2.60
+# 说明：只使用 StateGraph（统一状态 + 条件边 + 预算控制），
+# 不使用 LangChain 的模型封装与工具封装——模型调用仍由 app/services/llm_client.py
+# 统一负责（便于熔断、脱敏与“不解析 reasoning_content”的约束）。
+
+# ---- 测试与代码质量 ----
+pytest==8.3.4
+pytest-asyncio==0.25.0
+httpx==0.28.1
+ruff==0.8.6
+reportlab==4.2.5              # 测试中生成真实 PDF 样本
+

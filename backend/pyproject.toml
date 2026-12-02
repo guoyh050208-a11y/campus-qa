@@ -1,0 +1,95 @@
+[project]
+name = "campus-qa-backend"
+version = "0.1.0"
+description = "面向校园事务的可溯源多智能体问答系统设计与实现 - 后端"
+requires-python = ">=3.11"
+readme = "../README.md"
+
+# =============================================================================
+# Ruff：格式与静态检查配置
+# 运行：python -m ruff format --check .   /   python -m ruff check .
+# =============================================================================
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["."]
+exclude = [".venv", "models", "storage", "logs", "alembic/versions"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "RUF", # ruff 特有规则
+]
+ignore = [
+    "E501",   # 行长度由 formatter 负责
+    "B008",   # FastAPI 依赖注入需要函数调用作为默认值
+    "SIM108", # 三元表达式可读性取舍
+    "RUF001", # 中文全角标点在中文注释/文档串中是有意为之
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "B011"]
+"alembic/*" = ["E402", "F401"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+# =============================================================================
+# Pytest
+# =============================================================================
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+# 超时策略（方案 B：快慢分组）
+#
+# 分组依据是 `slow` 标记：
+#   快组  pytest -m "not slow"   871 项，约 500 秒（阶段 6 本地实测），不调用真实模型
+#   慢组  pytest -m "slow"        51 项，约 70 分钟，需要真实 DeepSeek + Milvus + BGE-M3
+#   全量  pytest                  922 项（= 快组 + 慢组），提交/答辩前跑一次
+#
+# --timeout=180 是单个用例的硬性上限（需要 pytest-timeout）：
+# 慢组里一次跨领域问答要 5 次同步模型调用，其中「结果整合」一次就可能 20~60 秒，
+# 30 秒会把它们直接判超时（实测如此）；180 秒能容纳正常波动，真挂住时也能及时终止。
+# 覆盖方式：pytest --timeout=30（只跑快组并收紧到 30 秒）。
+addopts = "-q --strict-markers --tb=short --timeout=180"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "unit: 单元测试，不依赖外部服务",
+    "integration: 需要 MySQL / Redis / Milvus 的集成测试",
+    "slow: 耗时较长（如模型推理、端到端问答）",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:passlib.*",
+    # 三方库（starlette TestClient）内部别名弃用，与本项目代码无关
+    "ignore:.*BlockingPortal.*:DeprecationWarning",
+]
+
+# =============================================================================
+# mypy（阶段 2 起逐步收紧）
+# =============================================================================
+[tool.mypy]
+python_version = "3.11"
+warn_unused_configs = true
+ignore_missing_imports = true
+warn_redundant_casts = true
+warn_unused_ignores = false
+check_untyped_defs = true
+disallow_untyped_defs = false
+exclude = ["\\.venv/", "models/", "storage/"]

@@ -1,0 +1,360 @@
+// =============================================================================
+// 全局样式与设计令牌
+// 设计定位：高校门户 / 教务系统的信息型界面，而非 AI 产品展示页。
+// 原则：稳重的校园蓝主色、白与浅灰背景、克制的圆角（6-10px）、
+//       清晰的边框与分区，不使用渐变光效、玻璃拟态、发光边框与大幅动画。
+// =============================================================================
+
+@use 'sass:map';
+@use 'element-plus/theme-chalk/src/index.scss' as *;
+
+:root {
+  // ---- 品牌色（校园蓝体系）----
+  --c-primary: #1b4d8f;
+  --c-primary-dark: #143c70;
+  --c-primary-light: #e8eff8;
+  --c-primary-border: #c3d5ea;
+  --c-accent: #1f6f6b; // 蓝绿色的辅助色，用于「已核验」等状态
+
+  // ---- 中性色 ----
+  --c-bg-page: #f4f6f9;
+  --c-bg-panel: #ffffff;
+  --c-bg-subtle: #fafbfc;
+  --c-bg-header: #143c70;
+  --c-border: #dfe4ea;
+  --c-border-strong: #c8cfd8;
+  --c-text-primary: #1f2733;
+  --c-text-regular: #414b5a;
+  --c-text-secondary: #6b7684;
+  --c-text-placeholder: #9aa3af;
+
+  // ---- 语义状态色 ----
+  --c-success: #1f7a4d;
+  --c-success-bg: #eaf6ef;
+  --c-warning: #b8791a;
+  --c-warning-bg: #fdf4e6;
+  --c-danger: #b3352c;
+  --c-danger-bg: #fbeeed;
+  --c-info-bg: #eef1f5;
+
+  // ---- 圆角（6-10px 区间）----
+  --radius-sm: 4px;
+  --radius-base: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  // ---- 阴影：极克制，仅用于浮层 ----
+  --shadow-panel: 0 1px 2px rgba(23, 43, 77, 0.06);
+  --shadow-float: 0 4px 12px rgba(23, 43, 77, 0.12);
+
+  // ---- 间距 ----
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+
+  --layout-header-height: 56px;
+  --layout-content-max: 1360px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC', 'Segoe UI',
+    Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--c-text-primary);
+  background-color: var(--c-bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--c-primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+  color: var(--c-text-primary);
+}
+
+// =============================================================================
+// 通用信息型容器
+// =============================================================================
+
+/** 带边框与标题栏的内容区，替代「处处悬浮卡片」 */
+.panel {
+  background: var(--c-bg-panel);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+}
+
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 10px var(--space-lg);
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-bg-subtle);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+
+  h2,
+  h3 {
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+}
+
+.panel__body {
+  padding: var(--space-lg);
+}
+
+.panel__footer {
+  padding: 10px var(--space-lg);
+  border-top: 1px solid var(--c-border);
+  background: var(--c-bg-subtle);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+/** 小节标题：左侧竖线标识层级 */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  font-size: 15px;
+  font-weight: 600;
+
+  &::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--c-primary);
+  }
+}
+
+/** 元信息行：来源、部门、日期等 */
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: 12px;
+  color: var(--c-text-secondary);
+}
+
+/** 免责声明条：所有问答相关页面固定展示 */
+.disclaimer-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 8px var(--space-md);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #6b5320;
+  background: var(--c-warning-bg);
+  border: 1px solid #f0dcb8;
+  border-radius: var(--radius-base);
+}
+
+.text-secondary {
+  color: var(--c-text-secondary);
+}
+
+.text-small {
+  font-size: 12px;
+}
+
+.mono {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+}
+
+// =============================================================================
+// 列表页通用结构：筛选栏 / 表格容器 / 指标格 / 占位符
+// 统一各页面的间距与交互状态，避免每页各写一套。
+// =============================================================================
+
+/** 筛选栏：位于表格上方，窄屏自动换行 */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-bg-subtle);
+
+  .filter-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .filter-item > label {
+    font-size: 13px;
+    color: var(--c-text-secondary);
+    white-space: nowrap;
+  }
+}
+
+/** 表格横向滚动容器：小屏下保证表格可读，而不是压缩列宽 */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/** 指标格：等宽数字 + 说明，用于统计区 */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  background: var(--c-border);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-base);
+  overflow: hidden;
+}
+
+.metric {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--c-bg-panel);
+}
+
+.metric__label {
+  font-size: 12.5px;
+  color: var(--c-text-secondary);
+}
+
+.metric__value {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--c-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric__unit {
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--c-text-secondary);
+}
+
+.metric__note {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--c-text-secondary);
+}
+
+/** 比例条：用细横条表达占比，不引入图表库 */
+.ratio-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 120px;
+}
+
+.ratio-bar__track {
+  flex: 1;
+  height: 6px;
+  background: var(--c-info-bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ratio-bar__fill {
+  height: 100%;
+  background: var(--c-primary);
+  border-radius: 3px;
+}
+
+.ratio-bar__value {
+  flex: none;
+  min-width: 44px;
+  font-size: 12px;
+  color: var(--c-text-secondary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/** 数值占位：数据缺失时统一显示，避免出现假数字 */
+.placeholder {
+  color: var(--c-text-placeholder);
+}
+
+/** 键值明细：用于抽屉里的字段罗列 */
+.kv-list {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 1px;
+  background: var(--c-border);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-base);
+  overflow: hidden;
+
+  dt,
+  dd {
+    margin: 0;
+    padding: 7px var(--space-md);
+    font-size: 13px;
+    background: var(--c-bg-panel);
+    word-break: break-word;
+  }
+
+  dt {
+    color: var(--c-text-secondary);
+    background: var(--c-bg-subtle);
+  }
+}
+
+@media (max-width: 900px) {
+  .kv-list {
+    grid-template-columns: 1fr;
+
+    dt {
+      padding-bottom: 2px;
+    }
+
+    dd {
+      padding-top: 2px;
+    }
+  }
+
+  .filter-bar {
+    padding: var(--space-md);
+  }
+}
+
+/** 键盘可达性：为自定义可聚焦元素提供统一的焦点环 */
+.clickable {
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+}

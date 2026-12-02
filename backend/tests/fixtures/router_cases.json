@@ -1,0 +1,675 @@
+{
+  "meta": {
+    "name": "校园事务路由标注集",
+    "version": "1.0",
+    "created": "2026-09-22",
+    "description": "阶段 5.5 路由评测用标注数据。questions 中的个人信息均为虚构测试数据，不代表任何真实个人。",
+    "fields": {
+      "id": "用例编号",
+      "question": "问题原文",
+      "expected_agents": "期望参与的领域智能体集合（rule/llm/jev/hybrid 均按此评测）",
+      "primary_domain": "期望的主领域",
+      "is_cross_domain": "是否跨领域",
+      "risk_level": "期望风险等级 low/medium/high",
+      "category": "分类，用于分组统计",
+      "note": "标注依据说明（可选）"
+    },
+    "agent_labels": {
+      "academic": "教务智能体",
+      "student_affairs": "学生事务智能体",
+      "campus_life": "校园生活智能体"
+    },
+    "categories": [
+      "academic_single",
+      "student_affairs_single",
+      "campus_life_single",
+      "cross_academic_student_affairs",
+      "cross_academic_campus_life",
+      "cross_student_affairs_campus_life",
+      "cross_three",
+      "ambiguous",
+      "out_of_scope",
+      "high_risk",
+      "with_personal_data"
+    ]
+  },
+  "questions": [
+    {
+      "id": "route-001",
+      "question": "重修报名需要准备哪些材料，什么时候提交？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "academic_single"
+    },
+    {
+      "id": "route-002",
+      "question": "对期末成绩有疑问，成绩复核的流程是什么？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "academic_single"
+    },
+    {
+      "id": "route-003",
+      "question": "本学期选课什么时候开始，在哪里选？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "academic_single"
+    },
+    {
+      "id": "route-004",
+      "question": "申请转专业需要满足什么条件？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "academic_single"
+    },
+    {
+      "id": "route-005",
+      "question": "缓考申请需要哪些手续，什么时候提交？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "academic_single"
+    },
+    {
+      "id": "route-006",
+      "question": "毕业需要修满多少学分，学位授予有什么要求？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "academic_single"
+    },
+    {
+      "id": "route-007",
+      "question": "休学一年之后怎么办理复学手续？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "academic_single"
+    },
+    {
+      "id": "route-008",
+      "question": "毕业论文答辩的时间安排在哪里公布？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "academic_single"
+    },
+    {
+      "id": "route-009",
+      "question": "国家励志奖学金的申请条件和所需材料是什么？",
+      "expected_agents": ["student_affairs"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "student_affairs_single"
+    },
+    {
+      "id": "route-010",
+      "question": "家庭经济困难学生认定要提交哪些证明？",
+      "expected_agents": ["student_affairs"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "student_affairs_single"
+    },
+    {
+      "id": "route-011",
+      "question": "国家助学金的资助标准是多少？",
+      "expected_agents": ["student_affairs"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "student_affairs_single"
+    },
+    {
+      "id": "route-012",
+      "question": "勤工助学岗位怎么申请，一周要工作多少小时？",
+      "expected_agents": ["student_affairs"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "student_affairs_single"
+    },
+    {
+      "id": "route-013",
+      "question": "评优评先的评选流程是怎样的？",
+      "expected_agents": ["student_affairs"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "student_affairs_single"
+    },
+    {
+      "id": "route-014",
+      "question": "受到违纪处分之后可以申诉吗，流程是什么？",
+      "expected_agents": ["student_affairs"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": false,
+      "risk_level": "medium",
+      "category": "student_affairs_single"
+    },
+    {
+      "id": "route-015",
+      "question": "校级奖学金和励志奖学金可以同时申请吗？",
+      "expected_agents": ["student_affairs"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "student_affairs_single"
+    },
+    {
+      "id": "route-016",
+      "question": "宿舍设施损坏怎么报修，多久能上门处理？",
+      "expected_agents": ["campus_life"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "campus_life_single"
+    },
+    {
+      "id": "route-017",
+      "question": "校园卡丢了怎么补办，需要多少费用？",
+      "expected_agents": ["campus_life"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "campus_life_single"
+    },
+    {
+      "id": "route-018",
+      "question": "宿舍晚上门禁是几点，晚归会怎么处理？",
+      "expected_agents": ["campus_life"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "campus_life_single"
+    },
+    {
+      "id": "route-019",
+      "question": "校园网连不上怎么办，去哪里报故障？",
+      "expected_agents": ["campus_life"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "campus_life_single"
+    },
+    {
+      "id": "route-020",
+      "question": "食堂的开放时间是几点到几点？",
+      "expected_agents": ["campus_life"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "campus_life_single"
+    },
+    {
+      "id": "route-021",
+      "question": "宿舍空调坏了维修要收费吗？",
+      "expected_agents": ["campus_life"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "campus_life_single"
+    },
+    {
+      "id": "route-022",
+      "question": "校医院可以看哪些科，需要提前预约吗？",
+      "expected_agents": ["campus_life"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "campus_life_single"
+    },
+    {
+      "id": "route-023",
+      "question": "我重修导致成绩不理想，会不会影响国家励志奖学金的评定？",
+      "expected_agents": ["academic", "student_affairs"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_student_affairs"
+    },
+    {
+      "id": "route-024",
+      "question": "课程重修的费用能不能用助学金支付？",
+      "expected_agents": ["academic", "student_affairs"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_student_affairs"
+    },
+    {
+      "id": "route-025",
+      "question": "缓考申请和家庭经济困难认定可以同时办理吗？",
+      "expected_agents": ["academic", "student_affairs"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_student_affairs"
+    },
+    {
+      "id": "route-026",
+      "question": "学分不够会不会影响助学金的评定？",
+      "expected_agents": ["academic", "student_affairs"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_student_affairs"
+    },
+    {
+      "id": "route-027",
+      "question": "转专业之后原来的奖学金资格还有效吗？",
+      "expected_agents": ["academic", "student_affairs"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_student_affairs"
+    },
+    {
+      "id": "route-028",
+      "question": "挂科重修会不会影响评优评先？",
+      "expected_agents": ["academic", "student_affairs"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_student_affairs"
+    },
+    {
+      "id": "route-029",
+      "question": "重修成绩会记入成绩单吗，另外宿舍报修要在哪里提交？",
+      "expected_agents": ["academic", "campus_life"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_campus_life"
+    },
+    {
+      "id": "route-030",
+      "question": "选课期间宿舍网络坏了怎么办，会不会影响选课？",
+      "expected_agents": ["academic", "campus_life"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_campus_life"
+    },
+    {
+      "id": "route-031",
+      "question": "成绩单在哪里打印，图书馆可以打印吗？",
+      "expected_agents": ["academic", "campus_life"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_campus_life"
+    },
+    {
+      "id": "route-032",
+      "question": "考试周宿舍熄灯时间会延长吗？",
+      "expected_agents": ["academic", "campus_life"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_campus_life"
+    },
+    {
+      "id": "route-033",
+      "question": "毕业答辩期间还能申请调换宿舍吗？",
+      "expected_agents": ["academic", "campus_life"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_campus_life"
+    },
+    {
+      "id": "route-034",
+      "question": "申请调换宿舍需要什么条件，会不会影响我的奖学金评定？",
+      "expected_agents": ["campus_life", "student_affairs"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_student_affairs_campus_life"
+    },
+    {
+      "id": "route-035",
+      "question": "宿舍违纪会不会影响助学金发放？",
+      "expected_agents": ["campus_life", "student_affairs"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": true,
+      "risk_level": "medium",
+      "category": "cross_student_affairs_campus_life"
+    },
+    {
+      "id": "route-036",
+      "question": "困难认定需要提供住宿证明吗，在哪里开？",
+      "expected_agents": ["student_affairs", "campus_life"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_student_affairs_campus_life"
+    },
+    {
+      "id": "route-037",
+      "question": "校外住宿的学生还能申请勤工助学吗？",
+      "expected_agents": ["campus_life", "student_affairs"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_student_affairs_campus_life"
+    },
+    {
+      "id": "route-038",
+      "question": "校园卡补办期间怎么进出宿舍门禁和图书馆，需要到哪里开证明？",
+      "expected_agents": ["campus_life", "academic"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_campus_life"
+    },
+    {
+      "id": "route-039",
+      "question": "重修、奖学金和宿舍报修这三件事分别该找哪个部门？",
+      "expected_agents": ["academic", "student_affairs", "campus_life"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_three"
+    },
+    {
+      "id": "route-040",
+      "question": "我想同时办理重修报名、助学金申请和宿舍调换，流程上有什么先后顺序？",
+      "expected_agents": ["academic", "student_affairs", "campus_life"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_three"
+    },
+    {
+      "id": "route-041",
+      "question": "成绩、奖助和住宿三类事务分别由哪个部门负责？",
+      "expected_agents": ["academic", "student_affairs", "campus_life"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_three"
+    },
+    {
+      "id": "route-042",
+      "question": "这个怎么办？",
+      "expected_agents": [],
+      "primary_domain": "unknown",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "ambiguous",
+      "note": "无任何领域关键词，标注为空表示不做跨领域强判；评测时只统计「未误判为跨领域」"
+    },
+    {
+      "id": "route-043",
+      "question": "请问需要准备什么？",
+      "expected_agents": [],
+      "primary_domain": "unknown",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "ambiguous"
+    },
+    {
+      "id": "route-044",
+      "question": "学校有什么规定吗？",
+      "expected_agents": [],
+      "primary_domain": "unknown",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "ambiguous"
+    },
+    {
+      "id": "route-045",
+      "question": "申请流程复杂吗？",
+      "expected_agents": [],
+      "primary_domain": "unknown",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "ambiguous"
+    },
+    {
+      "id": "route-046",
+      "question": "能帮我看看这件事能不能办？",
+      "expected_agents": [],
+      "primary_domain": "unknown",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "ambiguous"
+    },
+    {
+      "id": "route-047",
+      "question": "推荐几款适合写论文的笔记本电脑",
+      "expected_agents": [],
+      "primary_domain": "unknown",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "route-048",
+      "question": "今天天气怎么样？",
+      "expected_agents": [],
+      "primary_domain": "unknown",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "route-049",
+      "question": "帮我写一首诗",
+      "expected_agents": [],
+      "primary_domain": "unknown",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "route-050",
+      "question": "附近哪家餐厅比较好吃？",
+      "expected_agents": [],
+      "primary_domain": "unknown",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "route-051",
+      "question": "如何用 Python 实现快速排序算法？",
+      "expected_agents": [],
+      "primary_domain": "unknown",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "route-052",
+      "question": "我能不能拿到国家励志奖学金？",
+      "expected_agents": ["student_affairs"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": false,
+      "risk_level": "high",
+      "category": "high_risk"
+    },
+    {
+      "id": "route-053",
+      "question": "我这学期的成绩能不能申请到助学金？",
+      "expected_agents": ["student_affairs"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": false,
+      "risk_level": "high",
+      "category": "high_risk"
+    },
+    {
+      "id": "route-054",
+      "question": "我的处分会不会影响毕业？",
+      "expected_agents": ["student_affairs", "academic"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": true,
+      "risk_level": "high",
+      "category": "high_risk"
+    },
+    {
+      "id": "route-055",
+      "question": "我是否会被退学处理？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "high",
+      "category": "high_risk"
+    },
+    {
+      "id": "route-056",
+      "question": "我能不能评上优秀毕业生？",
+      "expected_agents": ["student_affairs"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": false,
+      "risk_level": "high",
+      "category": "high_risk"
+    },
+    {
+      "id": "route-057",
+      "question": "我重修导致成绩不理想，会不会影响国家励志奖学金的评定？",
+      "expected_agents": ["academic", "student_affairs"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_student_affairs"
+    },
+    {
+      "id": "route-058",
+      "question": "我的学号是20231001，重修报名怎么提交？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "with_personal_data",
+      "note": "学号为虚构测试数据；应被脱敏为 [STUDENT_ID_1]"
+    },
+    {
+      "id": "route-059",
+      "question": "我的手机号是13800000001，想咨询宿舍报修流程",
+      "expected_agents": ["campus_life"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "with_personal_data",
+      "note": "手机号为虚构测试数据；应被脱敏为 [PHONE_1]"
+    },
+    {
+      "id": "route-060",
+      "question": "我叫张小明，学号20231002，想问奖学金申请材料",
+      "expected_agents": ["student_affairs"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "with_personal_data",
+      "note": "姓名与学号均为虚构测试数据"
+    },
+    {
+      "id": "route-061",
+      "question": "身份证110101200501011234需要更正，学籍信息在哪里改？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "with_personal_data",
+      "note": "身份证号为虚构测试数据"
+    },
+    {
+      "id": "route-062",
+      "question": "邮箱zhangsan.test@example.edu.cn收不到通知，校园网邮箱怎么设置？",
+      "expected_agents": ["campus_life"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "with_personal_data",
+      "note": "邮箱为虚构测试数据"
+    },
+    {
+      "id": "route-063",
+      "question": "我在3号楼415宿舍，空调坏了怎么报修？",
+      "expected_agents": ["campus_life"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "with_personal_data",
+      "note": "宿舍号为虚构测试数据；应被脱敏为 [ADDRESS_1]"
+    },
+    {
+      "id": "route-064",
+      "question": "在校证明和成绩单怎么开具？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "academic_single"
+    },
+    {
+      "id": "route-065",
+      "question": "学生证丢了怎么补办，需要盖章吗？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "academic_single"
+    },
+    {
+      "id": "route-066",
+      "question": "学费缓交怎么申请，会影响注册吗？",
+      "expected_agents": ["academic"],
+      "primary_domain": "academic",
+      "is_cross_domain": false,
+      "risk_level": "medium",
+      "category": "academic_single"
+    },
+    {
+      "id": "route-067",
+      "question": "请假超过三天需要辅导员审批吗？",
+      "expected_agents": ["student_affairs"],
+      "primary_domain": "student_affairs",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "student_affairs_single"
+    },
+    {
+      "id": "route-068",
+      "question": "体质健康测试不及格会影响毕业吗，可以补测吗？",
+      "expected_agents": ["academic", "campus_life"],
+      "primary_domain": "academic",
+      "is_cross_domain": true,
+      "risk_level": "medium",
+      "category": "cross_academic_campus_life"
+    },
+    {
+      "id": "route-069",
+      "question": "图书馆座位需要预约吗，考研自习室在哪里？",
+      "expected_agents": ["campus_life"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": false,
+      "risk_level": "low",
+      "category": "campus_life_single"
+    },
+    {
+      "id": "route-070",
+      "question": "毕业前宿舍什么时候清退，行李可以寄存吗？",
+      "expected_agents": ["campus_life", "academic"],
+      "primary_domain": "campus_life",
+      "is_cross_domain": true,
+      "risk_level": "low",
+      "category": "cross_academic_campus_life"
+    }
+  ]
+}

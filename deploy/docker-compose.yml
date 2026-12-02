@@ -1,0 +1,197 @@
+# =============================================================================
+# 面向校园事务的可溯源多智能体问答系统设计与实现 - 基础设施编排
+# 启动：docker compose -f deploy/docker-compose.yml --env-file .env up -d
+# 说明：本文件只负责基础设施（MySQL 8 / Redis 7 / Milvus Standalone），
+#       后端与前端在开发阶段以本地进程方式运行，生产部署见 docker-compose.prod.yml。
+#
+# 镜像源说明：本机 Docker Hub（registry-1.docker.io）不可达，Milvus 栈镜像统一
+#       通过 daocloud 镜像源拉取；MySQL 与 Redis 在 Docker Hub 可用时已直接拉取，
+#       如需更换源，把 ${IMAGE_PREFIX} 与各镜像名拼接即可（见 .env 的 IMAGE_PREFIX）。
+# =============================================================================
+name: campus-qa-infra
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  # ------------------------------ MySQL 8 ------------------------------
+  mysql:
+    image: mysql:8.0.40
+    container_name: campus-mysql
+    restart: unless-stopped
+    logging: *default-logging
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+      - --max_connections=300
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: Asia/Shanghai
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    networks: [campus-net]
+
+  # ------------------------------ Redis 7 ------------------------------
+  redis:
+    image: redis:7.4-alpine
+    container_name: campus-redis
+    restart: unless-stopped
+    logging: *default-logging
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 512mb
+      --maxmemory-policy allkeys-lru
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks: [campus-net]
+
+  # ------------------------------ Milvus 依赖：etcd ------------------------------
+  etcd:
+    image: ${IMAGE_PREFIX:-}quay.io/coreos/etcd:v3.5.16
+    container_name: campus-etcd
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      ETCD_AUTO_COMPACTION_MODE: revision
+      ETCD_AUTO_COMPACTION_RETENTION: "1000"
+      ETCD_QUOTA_BACKEND_BYTES: "4294967296"
+      ETCD_SNAPSHOT_COUNT: "50000"
+    command: >
+      etcd
+      -advertise-client-urls=http://etcd:2379
+      -listen-client-urls=http://0.0.0.0:2379
+      --data-dir=/etcd
+    volumes:
+      - etcd-data:/etcd
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+    networks: [campus-net]
+
+  # ------------------------------ Milvus 依赖：MinIO ------------------------------
+  #
+  # 本机网络环境说明（重要）：
+  #   Docker Hub 与多个国内镜像源均拒绝提供 minio/minio 镜像（denied），
+  #   MinIO 官方二进制下载地址也已下线。因此本机改用**宿主机原生运行 MinIO**：
+  #
+  #       python scripts/setup_minio.py        # 下载并启动 MinIO（Windows 二进制）
+  #
+  #   Milvus 容器通过 host.docker.internal 访问宿主机的 9000 端口。
+  #
+  #   下面的 minio 服务定义在正常网络环境下可直接使用，
+  #   启用方式：docker compose --profile with-minio up -d
+  minio:
+    image: ${IMAGE_PREFIX:-}minio/minio:RELEASE.2024-12-18T13-15-44Z
+    container_name: campus-minio
+    restart: unless-stopped
+    logging: *default-logging
+    profiles: ["with-minio"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    command: minio server /minio_data --console-address ":9001"
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/minio_data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+    networks: [campus-net]
+
+  # ------------------------------ Milvus Standalone ------------------------------
+  milvus:
+    image: ${IMAGE_PREFIX:-}milvusdb/milvus:v2.5.4
+    container_name: campus-milvus
+    restart: unless-stopped
+    logging: *default-logging
+    command: ["milvus", "run", "standalone"]
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      # 指向宿主机上的 MinIO（见上方说明）；若使用 with-minio profile，
+      # 可把 MINIO_ADDRESS 改为 minio:9000
+      MINIO_ADDRESS: ${MILVUS_MINIO_ADDRESS:-host.docker.internal:9000}
+      MINIO_ACCESS_KEY_ID: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_ACCESS_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+      COMMON_STORAGETYPE: minio
+      TZ: Asia/Shanghai
+    extra_hosts:
+      # 保证 Linux 容器内也能解析宿主机名（Docker Desktop 已内置，显式声明更稳妥）
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - milvus-data:/var/lib/milvus
+    ports:
+      - "${MILVUS_PORT:-19530}:19530"
+      - "${MILVUS_METRICS_PORT:-9091}:9091"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      start_period: 90s
+    depends_on:
+      etcd:
+        condition: service_healthy
+    networks: [campus-net]
+
+  # ------------------------------ Milvus 可视化管理（可选）------------------------------
+  attu:
+    image: zilliz/attu:v2.5
+    container_name: campus-attu
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      MILVUS_URL: milvus:19530
+    ports:
+      - "${ATTU_PORT:-8001}:3000"
+    depends_on:
+      milvus:
+        condition: service_healthy
+    networks: [campus-net]
+    profiles: ["tools"]
+
+volumes:
+  mysql-data:
+  redis-data:
+  etcd-data:
+  minio-data:
+  milvus-data:
+
+networks:
+  campus-net:
+    driver: bridge

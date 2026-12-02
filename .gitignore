@@ -1,0 +1,76 @@
+# ---- secrets ----
+.env
+.env.local
+.env.*.local
+!.env.example
+# 生产部署的实际密钥文件（模板是 deploy/env.prod.example，可以入库）
+deploy/.env.prod
+.env.prod
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+# 受限沙箱下 pytest 缓存重命名失败时留下的临时目录（见 docs/阶段1 已知限制 1）
+pytest-cache-files-*/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ---- node ----
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+pnpm-debug.log*
+npm-debug.log*
+
+# ---- models & data (large binaries, never commit) ----
+# 注意：.gitignore 不支持行内注释（# 之后的内容不会被忽略，整行会被当作字面路径）
+backend/models/
+backend/storage/uploads/
+backend/storage/tmp/
+# 学生手册拆分出的子 PDF 是派生产物（可由清单 + 原 PDF 重新生成），不入库
+backend/storage/handbook/
+backend/logs/
+backend/.pip-tmp/
+deploy/tools/
+deploy/minio-data/
+# 学校原始资料（PDF 等大文件）不入库：知识库文档由管理端上传，
+# 仓库只保留 docs/ 下的说明与本项目自己产出的报告
+docs/*.pdf
+# 真实语料分块导出是派生产物（可由 backend/scripts/dump_corpus.py 重新生成），不入库；
+# 人工撰写的测试集 backend/data/eval/campus_qa_testset.jsonl 必须入库
+backend/data/eval/_corpus_dump.json
+
+# ---- ide / os ----
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.swp
+
+# ---- logs ----
+# 服务运行日志由启动脚本写入，属临时产物
+backend/*.log
+frontend/*.log
+deploy/*.log
+
+# ---- reports ----
+# 说明：docs/reports/ 下的文本验证报告**保留入库**（作为阶段交付证据），
+# 只忽略机器生成的中间数据文件。
+docs/reports/*.csv
+docs/reports/*.log
+# 例外：阶段验证的结构化结果同样作为交付证据保留
+# （阶段 4 的 docs/reports/阶段4-校园问题验证结果.json 属于此类）
+!docs/reports/*验证结果.json
+
+# ---- 备份产物（体积大且含运行数据，不入库）----
+backups/

@@ -1,0 +1,44 @@
+// =============================================================================
+// Element Plus 主题变量覆盖（校园蓝体系）
+// 该文件通过 vite.config.ts 的 additionalData 注入到所有 SCSS 中，
+// 因此只允许放变量声明，不能放任何会产生实际 CSS 输出的规则。
+// =============================================================================
+
+@use 'sass:map';
+
+@forward 'element-plus/theme-chalk/src/common/var.scss' with (
+  $colors: (
+    'primary': (
+      'base': #1b4d8f,
+    ),
+    'success': (
+      'base': #1f7a4d,
+    ),
+    'warning': (
+      'base': #b8791a,
+    ),
+    'danger': (
+      'base': #b3352c,
+    ),
+    'error': (
+      'base': #b3352c,
+    ),
+    'info': (
+      'base': #55606e,
+    ),
+  ),
+  $border-radius: (
+    'base': 6px,
+    'small': 4px,
+    'round': 16px,
+    'circle': 100%,
+  ),
+  $font-size: (
+    'extra-large': 19px,
+    'large': 17px,
+    'medium': 15px,
+    'base': 14px,
+    'small': 13px,
+    'extra-small': 12px,
+  )
+);

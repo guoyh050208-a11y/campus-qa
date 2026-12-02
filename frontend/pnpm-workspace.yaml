@@ -1,0 +1,9 @@
+# pnpm 10 起，「允许执行构建脚本的依赖」通过本文件声明（.npmrc 中的数组写法不再生效）。
+# Vite 依赖 esbuild 的可执行文件；@parcel/watcher 用于文件监听，vue-demi 用于 Vue 版本适配。
+onlyBuiltDependencies:
+  - esbuild
+  - '@parcel/watcher'
+  - vue-demi
+
+# 依赖尽量扁平，Vue 生态对幽灵依赖较敏感
+strict-peer-dependencies: false
